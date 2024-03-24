@@ -1,19 +1,19 @@
-### OpenJdk 다운받기
+### 1. OpenJdk 다운받기
 ```bash
 docker pull openjdk:17
 ```
 
-### Docker로 Spring 서버 실행하기
+### 2. Docker로 Spring 서버 실행하기
 ```bash
 docker run -it --rm --name metlife-server -v $(pwd)/build/libs:/home/metlife-server -p 8080:80 openjdk:17 bash -c " java -jar -Dspring.profiles.active=prod home/metlife-server/core-0.0.1-SNAPSHOT.jar"
 ```
-### Dockerfile로 빌드하기
+### 3. Dockerfile로 빌드하기
 `Dockerfile`이 있는 폴더에서 다음 명령어를 실행하여 DokerImage를 만듭니다.
 ```bash
 docker build --tag metlife-server .
 ```
 
-### Docker MySQL 실행하기
+### 4. Docker MySQL 실행하기
 MySQL Docker 이미지 다운로드 받기
 ```bash
 docker pull mysql:8
